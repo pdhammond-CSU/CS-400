@@ -41,4 +41,34 @@ public class Bag<T> {
 	public int count(T item) {
 		return items.getOrDefault(item, 0);
 	}
+	
+	// Returns the total number of elements, counting duplicates.
+	public int size() {
+		int total = 0;
+		// Loop over each item's count and add it to total.
+		for (int count : items.values()) {
+			total += count;
+		}
+		return total;
+	}
+
+	// Adds every element of otherBag into this bag.
+	public void merge(Bag<T> otherBag) {
+		// Copy first so merging a bag with itself does not break the loop.
+		Map<T, Integer> otherItems = new HashMap<>(otherBag.items);
+		// Loop through the other Bag and add its copies to this bag
+		for(Map.Entry<T, Integer> entry : otherItems.entrySet()) {
+			items.put(entry.getKey(), count(entry.getKey()) + entry.getValue());
+		}
+	}
+
+	// Returns a new bag with one copy of each different element.
+	public Bag<T> distinct() {
+		Bag<T> result = new Bag<>();
+		//Loop through the unique items add add just one copy to the new bag
+		for (T item : items.keySet()) {
+			result.add(item);
+		}
+		return result;
+	}
 }
