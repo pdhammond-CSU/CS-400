@@ -1,37 +1,30 @@
-// Demonstrates how the Bag class works.
 public class BagDemo {
-
+	
 	public static void main(String[] args) {
-		// Create an empty bag of Strings.
-		Bag<String> bag = new Bag<>();
+		// Create two bags.
+		Bag<String> bag1 = new Bag<>();
+		Bag<String> bag2 = new Bag<>();
 
 		// Add items, including duplicates.
-		bag.add("apple");
-		bag.add("banana");
-		bag.add("apple");
-		bag.add("cherry");
-		bag.add("apple");
-		bag.add("banana");
+		bag1.add("apple");
+		bag1.add("apple");
+		bag1.add("pear");
 
-		// Print the bag.
-		System.out.println("Bag contents: " + bag);
+		bag2.add("pear");
+		bag2.add("pear");
+		bag2.add("plum");
+		bag2.add("fig");
 
-		// Test contains().
-		System.out.println("Contains apple? " + bag.contains("apple"));
-		System.out.println("Contains grape? " + bag.contains("grape"));
+		// Print the size of each bag.
+		System.out.println("Bag 1: " + bag1 + " size = " + bag1.size());
+		System.out.println("Bag 2: " + bag2 + " size = " + bag2.size());
 
-		// Test count().
-		System.out.println("Count of apple: " + bag.count("apple"));
-		System.out.println("Count of banana: " + bag.count("banana"));
-		System.out.println("Count of grape: " + bag.count("grape"));
+		// Merge bag2 into bag1 and print the result.
+		bag1.merge(bag2);
+		System.out.println("Merged: " + bag1 + " size = " + bag1.size());
 
-		// Remove one cherry, then print again.
-		System.out.println("\nRemoving one cherry...");
-		bag.remove("cherry");
-		System.out.println("Bag contents: " + bag);
-		
-		// Check the removed item.
-		System.out.println("Contains cherry? " + bag.contains("cherry"));
-		System.out.println("Count of cherry: " + bag.count("cherry"));
+		// Build and print the bag of distinct items.
+		Bag<String> unique = bag1.distinct();
+		System.out.println("Distinct: " + unique + " size = " + unique.size());
 	}
 }
